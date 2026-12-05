@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router";
 import ProtectedPageShell from "../../../components/layout/ProtectedPageShell";
 import { AppTableShell } from "../../../components/tables";
 import { AppLoader, InlineAlert, PagePlaceholder } from "../../../components/ui";
+import { BoxIcon, CheckCircleIcon, DocsIcon, PlusIcon, TimeIcon } from "../../../icons";
+import { accentFor } from "../../../utils/accent";
 import { getErrorMessage } from "../../../utils/errors";
 import ProcurementOutletSelector from "../../procurement/components/ProcurementOutletSelector";
 import { useProcurementOutletScope } from "../../procurement/hooks/useProcurementOutletScope";
@@ -59,6 +61,12 @@ export default function PurchaseOrdersPage() {
   }, [orders, statusFilter]);
 
   const shouldShowOutletPrompt = ownerMode && !effectiveOutletId;
+  const statusCounts = {
+    all: orders.length,
+    draft: orders.filter((order) => order.status === "draft").length,
+    pending: orders.filter((order) => order.status === "pending").length,
+    completed: orders.filter((order) => order.status === "completed").length,
+  };
 
   return (
     <ProtectedPageShell
@@ -68,34 +76,24 @@ export default function PurchaseOrdersPage() {
       <InlineAlert tone="success" message={successMessage} />
       <InlineAlert tone="error" message={error} />
 
+      <section className="relative overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-brand-50 via-white to-white p-6 shadow-theme-xs dark:border-gray-800 dark:from-brand-500/10 dark:via-gray-900 dark:to-gray-900 sm:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-500/10 blur-3xl" />
+        <div className="relative grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+          <div className="flex items-center gap-4"><div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-500/25"><DocsIcon className="h-8 w-8" /></div><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">Procurement workspace</p><h2 className="mt-1 text-xl font-semibold text-gray-900 dark:text-white">Purchase order lebih terkontrol</h2></div></div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[{ label: "Total PO", value: statusCounts.all, icon: <DocsIcon className="h-5 w-5" /> }, { label: "Draft", value: statusCounts.draft, icon: <BoxIcon className="h-5 w-5" /> }, { label: "Pending", value: statusCounts.pending, icon: <TimeIcon className="h-5 w-5" /> }, { label: "Completed", value: statusCounts.completed, icon: <CheckCircleIcon className="h-5 w-5" /> }].map((stat) => <div key={stat.label} className="flex items-center gap-3 rounded-2xl border border-gray-200/80 bg-white/80 px-4 py-3 dark:border-gray-800 dark:bg-gray-900/70"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300">{stat.icon}</div><p className="flex-1 text-sm text-gray-500 dark:text-gray-400">{stat.label}</p><p className="text-2xl font-semibold text-gray-900 dark:text-white">{stat.value}</p></div>)}</div>
+        </div>
+      </section>
+
       <AppTableShell
         title="Daftar purchase order"
-        description={`Total PO: ${orders.length}`}
+        description={`${filteredOrders.length} dokumen pada filter yang sedang dipilih`}
         actions={
           <>
-            <ProcurementOutletSelector
-              ownerMode={ownerMode}
-              value={selectedOutletId}
-              onChange={setSelectedOutletId}
-              outlets={activeOutlets}
-            />
-            <select
-              value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value)}
-              className="h-11 rounded-2xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-950 dark:text-white"
-            >
-              <option value="all">Semua status</option>
-              <option value="draft">Draft</option>
-              <option value="pending">Pending</option>
-              <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
+            <ProcurementOutletSelector ownerMode={ownerMode} value={selectedOutletId} onChange={setSelectedOutletId} outlets={activeOutlets} />
+            <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="h-11 rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-white">
+              <option value="all">Semua status</option><option value="draft">Draft</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
             </select>
-            <Link
-              to="/purchase-orders/create"
-              className="inline-flex items-center rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-white"
-            >
-              Buat PO
-            </Link>
+            <Link to="/purchase-orders/create" className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-theme-xs transition hover:bg-brand-600"><PlusIcon className="h-4 w-4" />Buat PO</Link>
           </>
         }
       >
@@ -118,46 +116,15 @@ export default function PurchaseOrdersPage() {
             />
           </div>
         ) : (
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
-            <thead className="bg-gray-50 dark:bg-gray-950">
-              <tr>
-                {["No. PO", "Tanggal", "Supplier", "Outlet", "Payment Type", "Due Date", "Total", "Status", "Aksi"].map((column) => (
-                  <th
-                    key={column}
-                    className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-[0.2em] text-gray-500"
-                  >
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
+          <ul className="divide-y divide-gray-100 dark:divide-gray-800">
               {filteredOrders.map((order) => (
-                <tr key={order.id} className="align-top">
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">{order.poNumber}</td>
-                  <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{formatDateTime(order.poDate)}</td>
-                  <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{order.supplierName}</td>
-                  <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{order.outletName}</td>
-                  <td className="px-6 py-4 text-sm text-gray-600 capitalize dark:text-gray-300">{order.paymentType}</td>
-                  <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{formatDateOnly(order.dueDate)}</td>
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">{formatCurrency(order.totalAmount)}</td>
-                  <td className="px-6 py-4">
-                    <span className={`rounded-full px-3 py-1 text-xs font-semibold ${getPoStatusClasses(order.status)}`}>
-                      {order.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <Link
-                      to={`/purchase-orders/${order.id}`}
-                      className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 dark:border-gray-800 dark:text-gray-200"
-                    >
-                      Detail
-                    </Link>
-                  </td>
-                </tr>
+              <li key={order.id} className="group flex flex-col gap-4 px-5 py-5 transition hover:bg-gray-50/80 dark:hover:bg-white/[0.02] sm:px-6 xl:flex-row xl:items-center">
+                <div className="flex min-w-0 flex-1 items-center gap-3"><div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-sm font-bold ${accentFor(order.poNumber)}`}>{order.poNumber.slice(-2)}</div><div className="min-w-0"><p className="truncate text-sm font-semibold text-gray-900 dark:text-white">{order.poNumber}</p><p className="mt-1 text-xs text-gray-500">{formatDateTime(order.poDate)} · {order.outletName}</p></div></div>
+                <div className="grid gap-1 text-sm text-gray-600 dark:text-gray-300 sm:grid-cols-2 xl:min-w-[35%] xl:grid-cols-1"><span>{order.supplierName}</span><span className="capitalize">{order.paymentType} · Jatuh tempo {formatDateOnly(order.dueDate)}</span></div>
+                <div className="flex items-center justify-between gap-3 xl:ml-auto xl:justify-end"><div><p className="text-[11px] uppercase tracking-wider text-gray-400">Total</p><p className="text-sm font-semibold text-gray-900 dark:text-white">{formatCurrency(order.totalAmount)}</p></div><span className={`rounded-full px-3 py-1 text-xs font-semibold ${getPoStatusClasses(order.status)}`}>{order.status}</span><Link to={`/purchase-orders/${order.id}`} className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600 dark:border-gray-800 dark:text-gray-200">Detail</Link></div>
+              </li>
               ))}
-            </tbody>
-          </table>
+          </ul>
         )}
       </AppTableShell>
     </ProtectedPageShell>
