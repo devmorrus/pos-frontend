@@ -137,6 +137,12 @@ export const appNavigation: NavItem[] = [
         fallbackRoles: stockRoles,
       },
       {
+        label: "Buffer Stock",
+        path: "/buffer-stock",
+        requiredPermissions: ["stock.manage"],
+        fallbackRoles: stockRoles,
+      },
+      {
         label: "Transfer Stok",
         path: "/stock-transfers/outgoing",
         requiredPermissions: ["stock.manage"],
@@ -189,6 +195,12 @@ export const appNavigation: NavItem[] = [
       {
         label: "Channel Settlements",
         path: "/channel-settlements",
+        requiredPermissions: ["channel_settlement.manage"],
+        fallbackRoles: channelRoles,
+      },
+      {
+        label: "Integrasi GoBiz",
+        path: "/gobiz",
         requiredPermissions: ["channel_settlement.manage"],
         fallbackRoles: channelRoles,
       },
@@ -277,6 +289,13 @@ export const appNavigation: NavItem[] = [
         label: "Laba Rugi",
         path: "/reports/profit-loss",
         requiredPermissions: ["report.profitloss_accounting.view"],
+        fallbackRoles: accountingRoles,
+      },
+      {
+        label: "Buku Besar",
+        path: "/reports/general-ledger",
+        requiredPermissions: ["report.profitloss_accounting.view"],
+        fallbackRoles: accountingRoles,
       },
       {
         label: "Rekap Pembelian",
@@ -287,6 +306,18 @@ export const appNavigation: NavItem[] = [
         label: "Rekap Penjualan",
         path: "/reports/sales",
         fallbackRoles: reportRoles,
+      },
+      {
+        label: "Supplier 360",
+        path: "/reports/suppliers",
+        requiredPermissions: ["supplier.manage"],
+        fallbackRoles: supplierRoles,
+      },
+      {
+        label: "Kartu Stok",
+        path: "/reports/stock-card",
+        requiredPermissions: ["stock.manage"],
+        fallbackRoles: stockRoles,
       },
     ],
   },

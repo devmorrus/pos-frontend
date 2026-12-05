@@ -36,20 +36,23 @@ import ConsignmentCreatePage from "../../features/consignments/pages/Consignment
 import ConsignmentDetailPage from "../../features/consignments/pages/ConsignmentDetailPage";
 import ConsignmentSettlementsPage from "../../features/consignments/pages/ConsignmentSettlementsPage";
 import ConsignmentSettlementDetailPage from "../../features/consignments/pages/ConsignmentSettlementDetailPage";
-import ConsignmentReturnsPage from "../../features/consignments/pages/ConsignmentReturnsPage";
 import ConsignmentReturnCreatePage from "../../features/consignments/pages/ConsignmentReturnCreatePage";
 import ConsignmentReturnDetailPage from "../../features/consignments/pages/ConsignmentReturnDetailPage";
 import DashboardPage from "../../features/dashboard/pages/DashboardPage";
 import ChartOfAccountsPage from "../../features/accounting/pages/ChartOfAccountsPage";
 import AccountingIntegrationsPage from "../../features/accounting-integrations/pages/AccountingIntegrationsPage";
+import GoBizIntegrationPage from "../../features/gobiz/pages/GoBizIntegrationPage";
 import CashFlowDetailPage from "../../features/cash-flows/pages/CashFlowDetailPage";
 import IncomeBusinessesPage from "../../features/cash-flows/pages/IncomeBusinessesPage";
 import OutcomeBusinessesPage from "../../features/cash-flows/pages/OutcomeBusinessesPage";
 import CashFlowFormPage from "../../features/cash-flows/components/CashFlowFormPage";
 import CashFlowReportPage from "../../features/reports/pages/CashFlowReportPage";
 import ProfitLossReportPage from "../../features/reports/pages/ProfitLossReportPage";
+import GeneralLedgerReportPage from "../../features/reports/pages/GeneralLedgerReportPage";
 import PurchaseRecapReportPage from "../../features/reports/pages/PurchaseRecapReportPage";
 import SalesRecapReportPage from "../../features/reports/pages/SalesRecapReportPage";
+import SupplierReportPage from "../../features/reports/pages/SupplierReportPage";
+import StockCardReportPage from "../../features/reports/pages/StockCardReportPage";
 import SupplierDebtsPage from "../../features/debts/pages/SupplierDebtsPage";
 import SupplierDebtPaymentsPage from "../../features/debts/pages/SupplierDebtPaymentsPage";
 import ChannelAccountsPage from "../../features/channels/pages/ChannelAccountsPage";
@@ -57,6 +60,7 @@ import ChannelSettlementsPage from "../../features/channels/pages/ChannelSettlem
 import ChannelSettlementDetailPage from "../../features/channels/pages/ChannelSettlementDetailPage";
 import ChannelSettlementFormPage from "../../features/channels/pages/ChannelSettlementFormPage";
 import InventoryPage from "../../features/inventory/pages/InventoryPage";
+import BufferStockPage from "../../features/inventory/pages/BufferStockPage";
 import StockOpnameCreatePage from "../../features/inventory/pages/StockOpnameCreatePage";
 import StockOpnameDetailPage from "../../features/inventory/pages/StockOpnameDetailPage";
 import StockOpnamesPage from "../../features/inventory/pages/StockOpnamesPage";
@@ -74,6 +78,7 @@ import ProductsPage from "../../features/products/pages/ProductsPage";
 import PurchaseOrdersPage from "../../features/purchase-orders/pages/PurchaseOrdersPage";
 import PurchaseOrderCreatePage from "../../features/purchase-orders/pages/PurchaseOrderCreatePage";
 import PurchaseOrderDetailPage from "../../features/purchase-orders/pages/PurchaseOrderDetailPage";
+import PurchaseOrderReceivePage from "../../features/purchase-orders/pages/PurchaseOrderReceivePage";
 import SuppliersPage from "../../features/suppliers/pages/SuppliersPage";
 import SupplierReturnsPage from "../../features/supplier-returns/pages/SupplierReturnsPage";
 import SupplierReturnDetailPage from "../../features/supplier-returns/pages/SupplierReturnDetailPage";
@@ -98,6 +103,7 @@ const customersPolicy = getNavigationItem("/customers");
 const productsPolicy = getNavigationItem("/products");
 const categoriesPolicy = getNavigationItem("/categories");
 const inventoryPolicy = getNavigationItem("/inventory");
+const bufferStockPolicy = getNavigationItem("/buffer-stock");
 const stockTransfersPolicy = getNavigationItem("/stock-transfers/outgoing");
 const suppliersPolicy = getNavigationItem("/suppliers");
 const purchaseOrdersPolicy = getNavigationItem("/purchase-orders");
@@ -114,12 +120,16 @@ const outletsPolicy = getNavigationItem("/outlets");
 const dashboardPolicy = getNavigationItem("/dashboard");
 const chartOfAccountsPolicy = getNavigationItem("/chart-of-accounts");
 const accountingIntegrationsPolicy = getNavigationItem("/accounting-integrations");
+const gobizPolicy = getNavigationItem("/gobiz");
 const incomeBusinessesPolicy = getNavigationItem("/income-businesses");
 const outcomeBusinessesPolicy = getNavigationItem("/outcome-businesses");
 const cashFlowReportPolicy = getNavigationItem("/reports/cash-flow");
 const reportPolicy = getNavigationItem("/reports/profit-loss");
+const generalLedgerPolicy = getNavigationItem("/reports/general-ledger");
 const purchaseRecapPolicy = getNavigationItem("/reports/purchases");
 const salesRecapPolicy = getNavigationItem("/reports/sales");
+const supplierReportPolicy = getNavigationItem("/reports/suppliers");
+const stockCardReportPolicy = getNavigationItem("/reports/stock-card");
 
 export default function AppRouter() {
   return (
@@ -196,6 +206,17 @@ export default function AppRouter() {
                 fallbackRoles={accountingIntegrationsPolicy?.fallbackRoles}
               >
                 <AccountingIntegrationsPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="gobiz"
+            element={
+              <PermissionGuard
+                requiredPermissions={gobizPolicy?.requiredPermissions}
+                fallbackRoles={gobizPolicy?.fallbackRoles}
+              >
+                <GoBizIntegrationPage />
               </PermissionGuard>
             }
           />
@@ -288,6 +309,17 @@ export default function AppRouter() {
             }
           />
           <Route
+            path="reports/general-ledger"
+            element={
+              <PermissionGuard
+                requiredPermissions={generalLedgerPolicy?.requiredPermissions}
+                fallbackRoles={generalLedgerPolicy?.fallbackRoles}
+              >
+                <GeneralLedgerReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
             path="reports/purchases"
             element={
               <PermissionGuard
@@ -306,6 +338,28 @@ export default function AppRouter() {
                 fallbackRoles={salesRecapPolicy?.fallbackRoles}
               >
                 <SalesRecapReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="reports/suppliers"
+            element={
+              <PermissionGuard
+                requiredPermissions={supplierReportPolicy?.requiredPermissions}
+                fallbackRoles={supplierReportPolicy?.fallbackRoles}
+              >
+                <SupplierReportPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="reports/stock-card"
+            element={
+              <PermissionGuard
+                requiredPermissions={stockCardReportPolicy?.requiredPermissions}
+                fallbackRoles={stockCardReportPolicy?.fallbackRoles}
+              >
+                <StockCardReportPage />
               </PermissionGuard>
             }
           />
@@ -372,6 +426,17 @@ export default function AppRouter() {
                 fallbackRoles={inventoryPolicy?.fallbackRoles}
               >
                 <InventoryPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="buffer-stock"
+            element={
+              <PermissionGuard
+                requiredPermissions={bufferStockPolicy?.requiredPermissions}
+                fallbackRoles={bufferStockPolicy?.fallbackRoles}
+              >
+                <BufferStockPage />
               </PermissionGuard>
             }
           />
@@ -488,6 +553,17 @@ export default function AppRouter() {
                 fallbackRoles={purchaseOrdersPolicy?.fallbackRoles}
               >
                 <PurchaseOrderDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="purchase-orders/:id/receive"
+            element={
+              <PermissionGuard
+                requiredPermissions={purchaseOrdersPolicy?.requiredPermissions}
+                fallbackRoles={purchaseOrdersPolicy?.fallbackRoles}
+              >
+                <PurchaseOrderReceivePage />
               </PermissionGuard>
             }
           />
@@ -668,6 +744,10 @@ export default function AppRouter() {
             }
           />
           <Route
+            path="consignments/returns"
+            element={<Navigate to="/consignments?tab=returns" replace />}
+          />
+          <Route
             path="consignments/:id"
             element={
               <PermissionGuard
@@ -675,17 +755,6 @@ export default function AppRouter() {
                 fallbackRoles={consignmentsPolicy?.fallbackRoles}
               >
                 <ConsignmentDetailPage />
-              </PermissionGuard>
-            }
-          />
-          <Route
-            path="consignments/returns"
-            element={
-              <PermissionGuard
-                requiredPermissions={consignmentsPolicy?.requiredPermissions}
-                fallbackRoles={consignmentsPolicy?.fallbackRoles}
-              >
-                <ConsignmentReturnsPage />
               </PermissionGuard>
             }
           />
