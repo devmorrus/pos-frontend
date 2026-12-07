@@ -270,7 +270,7 @@ export default function DashboardPage() {
           {/* Card 1: Omzet */}
           <div className="group rounded-3xl border border-gray-200 bg-white p-6 shadow-theme-sm transition hover:-translate-y-0.5 hover:shadow-theme-md dark:border-[#25344a] dark:bg-[#111b2c] dark:shadow-black/20">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-400">
-              Total Omzet
+              Penjualan Bersih
             </p>
              <div className="mt-3 flex items-center justify-between"><h3 className="text-2xl font-bold text-gray-900 dark:text-white">
                {formatCurrency(summary.totalSales)}

@@ -205,6 +205,11 @@ export default function SalesRecapReportPage() {
                 <p className="mt-1 text-xl font-bold text-gray-900 dark:text-white">
                   {formatCurrency(report.netRevenue)}
                 </p>
+                {report.totalRefund > 0 && (
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    Setelah dikurangi refund {formatCurrency(report.totalRefund)}
+                  </p>
+                )}
               </div>
 
               <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-theme-sm dark:border-gray-800 dark:bg-gray-900">
@@ -212,7 +217,8 @@ export default function SalesRecapReportPage() {
                   Total HPP (Modal)
                 </p>
                 <p className="mt-1 text-xl font-bold text-error-600">
-                  -{formatCurrency(report.costOfGoodsSold)}
+                  {report.costOfGoodsSold >= 0 ? "-" : "+"}
+                  {formatCurrency(Math.abs(report.costOfGoodsSold))}
                 </p>
               </div>
 
@@ -230,7 +236,7 @@ export default function SalesRecapReportPage() {
               {/* PRODUCT BREAKDOWN */}
               <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-theme-sm dark:border-gray-800 dark:bg-gray-900">
                 <h3 className="mb-4 text-base font-semibold uppercase tracking-wider text-gray-400">
-                  Rincian Penjualan per Produk (Terlaris)
+                  Rincian Penjualan per Produk (Net setelah Diskon & Refund)
                 </h3>
 
                 {report.productBreakdown.length === 0 ? (
