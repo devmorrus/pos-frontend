@@ -90,6 +90,7 @@ export interface ProfitLossReportDto {
   grossRevenue: number;
   totalDiscount: number;
   totalTax: number;
+  totalServiceCharge: number;
   netRevenue: number;
   costOfGoodsSold: number;
   grossProfit: number;
@@ -147,6 +148,8 @@ export interface SalesRecapReportDto {
   outletName: string;
   grossRevenue: number;
   totalDiscount: number;
+  totalTax: number;
+  totalServiceCharge: number;
   netRevenue: number;
   costOfGoodsSold: number;
   grossProfit: number;
