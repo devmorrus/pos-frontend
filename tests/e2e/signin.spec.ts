@@ -26,7 +26,7 @@ test.describe("Sign in flow", () => {
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Dashboard Bisnis", exact: true })).toBeVisible();
     await expect(page.getByText("Morrus Owner", { exact: true })).toBeVisible();
-    await expect(page.getByText("Owner · Semua outlet", { exact: true })).toBeVisible();
+    await expect(page.getByText("Owner · Outlet Utama", { exact: true })).toBeVisible();
 
     const storedSession = await page.evaluate(() =>
       window.localStorage.getItem("morruspos.auth"),

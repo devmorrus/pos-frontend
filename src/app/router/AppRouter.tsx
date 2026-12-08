@@ -94,6 +94,7 @@ import CustomerEditPage from "../../features/customers/pages/CustomerEditPage";
 import CustomersPage from "../../features/customers/pages/CustomersPage";
 import TransactionDetailPage from "../../features/transactions/pages/TransactionDetailPage";
 import TransactionsPage from "../../features/transactions/pages/TransactionsPage";
+import AiAnalysisPage from "../../features/analytics/pages/AiAnalysisPage";
 import { getNavigationItem } from "./navigation";
 
 const cashierSessionPolicy = getNavigationItem("/cashier/session");
@@ -130,6 +131,7 @@ const purchaseRecapPolicy = getNavigationItem("/reports/purchases");
 const salesRecapPolicy = getNavigationItem("/reports/sales");
 const supplierReportPolicy = getNavigationItem("/reports/suppliers");
 const stockCardReportPolicy = getNavigationItem("/reports/stock-card");
+const aiAnalysisPolicy = getNavigationItem("/analytics/ai");
 
 export default function AppRouter() {
   return (
@@ -283,6 +285,17 @@ export default function AppRouter() {
                 fallbackRoles={outcomeBusinessesPolicy?.fallbackRoles}
               >
                 <CashFlowDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="analytics/ai"
+            element={
+              <PermissionGuard
+                requiredPermissions={aiAnalysisPolicy?.requiredPermissions}
+                fallbackRoles={aiAnalysisPolicy?.fallbackRoles}
+              >
+                <AiAnalysisPage />
               </PermissionGuard>
             }
           />

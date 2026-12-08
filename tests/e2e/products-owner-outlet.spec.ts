@@ -8,7 +8,7 @@ import {
 } from "./fixtures/morrus";
 
 test.describe("Owner products flow", () => {
-  test("owner harus memilih outlet sebelum listing produk dimuat", async ({ page }) => {
+  test("owner melihat produk dari outlet aktif default", async ({ page }) => {
     await seedAuthSession(page, ownerSession);
     await mockOutlets(page);
     await mockCategories(page);
@@ -17,11 +17,7 @@ test.describe("Owner products flow", () => {
     await page.goto("/products");
 
     await expect(page).toHaveURL(/\/products$/);
-    await expect(page.getByText("Pilih outlet terlebih dahulu")).toBeVisible();
-
-    await page.selectOption("select", {
-      label: "Outlet Utama",
-    });
+    await expect(page.locator("select").first()).toHaveValue("8bba5427-017e-40fb-886f-5e4c6c9a3809");
 
     await expect(page.getByText("Nasi Goreng")).toBeVisible();
     await expect(page.getByText("SKU-001")).toBeVisible();
