@@ -131,7 +131,6 @@ const purchaseRecapPolicy = getNavigationItem("/reports/purchases");
 const salesRecapPolicy = getNavigationItem("/reports/sales");
 const supplierReportPolicy = getNavigationItem("/reports/suppliers");
 const stockCardReportPolicy = getNavigationItem("/reports/stock-card");
-const aiAnalysisPolicy = getNavigationItem("/analytics/ai");
 
 export default function AppRouter() {
   return (
@@ -291,10 +290,7 @@ export default function AppRouter() {
           <Route
             path="analytics/ai"
             element={
-              <PermissionGuard
-                requiredPermissions={aiAnalysisPolicy?.requiredPermissions}
-                fallbackRoles={aiAnalysisPolicy?.fallbackRoles}
-              >
+              <PermissionGuard fallbackRoles={["Owner", "Admin"]}>
                 <AiAnalysisPage />
               </PermissionGuard>
             }

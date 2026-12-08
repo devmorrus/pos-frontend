@@ -281,11 +281,6 @@ export const appNavigation: NavItem[] = [
     status: "active",
     subItems: [
       {
-        label: "Analisis AI",
-        path: "/analytics/ai",
-        fallbackRoles: ownerAdminRoles,
-      },
-      {
         label: "Arus Kas",
         path: "/reports/cash-flow",
         requiredPermissions: ["report.cashflow.view"],
