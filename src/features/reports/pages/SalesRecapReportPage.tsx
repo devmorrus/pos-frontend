@@ -169,7 +169,7 @@ export default function SalesRecapReportPage() {
           disabled={isLoading || isExporting || !report}
           className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isExporting ? "Mengekspor..." : "Ekspor Excel (CSV)"}
+          {isExporting ? "Mengekspor..." : "Ekspor Excel (.xlsx)"}
         </button>
       </div>
 
@@ -205,6 +205,14 @@ export default function SalesRecapReportPage() {
                 <p className="mt-1 text-xl font-bold text-gray-900 dark:text-white">
                   {formatCurrency(report.netRevenue)}
                 </p>
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                  Tidak termasuk pajak dan service charge
+                </p>
+                {report.totalRefund > 0 && (
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    Setelah dikurangi refund {formatCurrency(report.totalRefund)}
+                  </p>
+                )}
               </div>
 
               <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-theme-sm dark:border-gray-800 dark:bg-gray-900">
@@ -212,7 +220,8 @@ export default function SalesRecapReportPage() {
                   Total HPP (Modal)
                 </p>
                 <p className="mt-1 text-xl font-bold text-error-600">
-                  -{formatCurrency(report.costOfGoodsSold)}
+                  {report.costOfGoodsSold >= 0 ? "-" : "+"}
+                  {formatCurrency(Math.abs(report.costOfGoodsSold))}
                 </p>
               </div>
 
@@ -226,11 +235,31 @@ export default function SalesRecapReportPage() {
               </div>
             </div>
 
+            <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-theme-sm dark:border-gray-800 dark:bg-gray-900">
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+                Pajak & Service Charge Transaksi Asal
+              </h3>
+              <dl className="mt-3 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs text-gray-500 dark:text-gray-400">Total Pajak</dt>
+                  <dd className="mt-1 font-semibold text-gray-900 dark:text-white">{formatCurrency(report.totalTax)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-gray-500 dark:text-gray-400">Total Service Charge</dt>
+                  <dd className="mt-1 font-semibold text-gray-900 dark:text-white">{formatCurrency(report.totalServiceCharge)}</dd>
+                </div>
+              </dl>
+              <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                Terpisah dari pendapatan bersih dan laba kotor. Total dari transaksi penjualan pada periode ini;
+                pengembalian pajak/service charge tidak dicatat dalam data retur.
+              </p>
+            </div>
+
             <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
               {/* PRODUCT BREAKDOWN */}
               <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-theme-sm dark:border-gray-800 dark:bg-gray-900">
                 <h3 className="mb-4 text-base font-semibold uppercase tracking-wider text-gray-400">
-                  Rincian Penjualan per Produk (Terlaris)
+                  Rincian Penjualan per Produk (Net setelah Diskon & Refund)
                 </h3>
 
                 {report.productBreakdown.length === 0 ? (
@@ -257,7 +286,10 @@ export default function SalesRecapReportPage() {
                             <td className="py-3 text-sm font-medium text-gray-900 dark:text-white">{p.productName}</td>
                             <td className="py-3 text-sm text-gray-900 dark:text-white">{p.totalQty}</td>
                             <td className="py-3 text-sm text-gray-900 dark:text-white">{formatCurrency(p.totalRevenue)}</td>
-                            <td className="py-3 text-sm text-error-600">-{formatCurrency(p.totalCostOfGoodsSold)}</td>
+                             <td className="py-3 text-sm text-error-600">
+                               {p.totalCostOfGoodsSold >= 0 ? "-" : "+"}
+                               {formatCurrency(Math.abs(p.totalCostOfGoodsSold))}
+                             </td>
                             <td className="py-3 text-sm font-semibold text-success-700">{formatCurrency(p.totalGrossProfit)}</td>
                           </tr>
                         ))}
@@ -272,6 +304,9 @@ export default function SalesRecapReportPage() {
                 <h3 className="mb-4 text-base font-semibold uppercase tracking-wider text-gray-400">
                   Rincian Penerimaan per Metode Pembayaran
                 </h3>
+                <p className="mb-4 text-xs text-gray-500 dark:text-gray-400">
+                  Penerimaan bruto transaksi asal, termasuk pajak/service charge dan belum dikurangi refund.
+                </p>
 
                 {report.paymentBreakdown.length === 0 ? (
                   <p className="py-20 text-center text-sm text-gray-500">Tidak ada data pembayaran pada periode ini.</p>

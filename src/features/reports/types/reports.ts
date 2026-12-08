@@ -90,9 +90,11 @@ export interface ProfitLossReportDto {
   grossRevenue: number;
   totalDiscount: number;
   totalTax: number;
+  totalServiceCharge: number;
   netRevenue: number;
   costOfGoodsSold: number;
   grossProfit: number;
+  totalRefund: number;
   categoryBreakdown: ProfitLossCategorySummary[];
 }
 
@@ -146,9 +148,12 @@ export interface SalesRecapReportDto {
   outletName: string;
   grossRevenue: number;
   totalDiscount: number;
+  totalTax: number;
+  totalServiceCharge: number;
   netRevenue: number;
   costOfGoodsSold: number;
   grossProfit: number;
+  totalRefund: number;
   productBreakdown: SalesProductSummary[];
   paymentBreakdown: SalesPaymentSummary[];
 }

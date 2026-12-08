@@ -7,14 +7,15 @@ import {
 } from "./fixtures/morrus";
 
 test.describe("Buffer stock flow", () => {
-  test("owner harus memilih outlet sebelum listing buffer dimuat", async ({ page }) => {
+  test("owner otomatis memakai outlet aktif pertama", async ({ page }) => {
     await seedAuthSession(page, ownerSession);
     await mockOutlets(page);
     await mockBufferStocks(page);
 
     await page.goto("/buffer-stock");
 
-    await expect(page.getByText("Pilih outlet terlebih dahulu")).toBeVisible();
+    await expect(page.locator("select").first()).toHaveValue("8bba5427-017e-40fb-886f-5e4c6c9a3809");
+    await expect(page.getByText("Nasi Goreng").first()).toBeVisible();
   });
 
   test("owner dapat melihat stok online hasil perhitungan buffer", async ({ page }) => {

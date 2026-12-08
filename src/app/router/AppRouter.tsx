@@ -94,6 +94,7 @@ import CustomerEditPage from "../../features/customers/pages/CustomerEditPage";
 import CustomersPage from "../../features/customers/pages/CustomersPage";
 import TransactionDetailPage from "../../features/transactions/pages/TransactionDetailPage";
 import TransactionsPage from "../../features/transactions/pages/TransactionsPage";
+import AiAnalysisPage from "../../features/analytics/pages/AiAnalysisPage";
 import { getNavigationItem } from "./navigation";
 
 const cashierSessionPolicy = getNavigationItem("/cashier/session");
@@ -283,6 +284,14 @@ export default function AppRouter() {
                 fallbackRoles={outcomeBusinessesPolicy?.fallbackRoles}
               >
                 <CashFlowDetailPage />
+              </PermissionGuard>
+            }
+          />
+          <Route
+            path="analytics/ai"
+            element={
+              <PermissionGuard fallbackRoles={["Owner", "Admin"]}>
+                <AiAnalysisPage />
               </PermissionGuard>
             }
           />

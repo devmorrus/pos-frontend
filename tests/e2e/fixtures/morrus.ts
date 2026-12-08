@@ -8,6 +8,9 @@ export const ownerSession: AuthSession = {
   name: "Morrus Owner",
   role: "Owner",
   outletId: null,
+  businessId: "11111111-2222-3333-4444-555555555555",
+  subscriptionStatus: "Active",
+  trialEndDate: null,
   permissions: [
     "transaction.create",
     "transaction.void",
@@ -26,6 +29,9 @@ export const adminSession: AuthSession = {
   name: "Morrus Admin",
   role: "Admin",
   outletId: "8bba5427-017e-40fb-886f-5e4c6c9a3809",
+  businessId: "11111111-2222-3333-4444-555555555555",
+  subscriptionStatus: "Active",
+  trialEndDate: null,
   permissions: [
     "transaction.create",
     "transaction.void",
