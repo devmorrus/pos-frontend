@@ -348,6 +348,8 @@ export function getVisibleNavigation(
   }
 
   return appNavigation
+    // Fitur Channel belum siap ditampilkan di navigasi.
+    .filter((item) => item.label !== "Channel")
     .map((item) => {
       if (item.subItems) {
         const visibleSubItems = item.subItems.filter((sub) =>
