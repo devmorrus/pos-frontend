@@ -230,7 +230,7 @@ export default function PurchaseOrderReceivePage() {
                           min="0"
                           value={row.qtyToReceive}
                           onChange={(e) => handleRowChange(index, "qtyToReceive", e.target.value)}
-                          className={`w-24 rounded-lg border bg-white px-3 py-1.5 text-sm text-gray-955 shadow-theme-xs focus:outline-none dark:bg-gray-955 dark:text-white ${
+                          className={`w-24 rounded-lg border bg-white px-3 py-1.5 text-sm text-gray-950 shadow-theme-xs focus:outline-none dark:bg-gray-950 dark:text-white ${
                             (parseFloat(row.qtyToReceive) || 0) > (row.qtyOrdered - row.qtyReceivedSoFar)
                               ? "border-error-500 focus:border-error-500 focus:ring-4 focus:ring-error-500/10"
                               : "border-gray-300 focus:border-brand-500"
@@ -249,7 +249,7 @@ export default function PurchaseOrderReceivePage() {
                           placeholder="BATCH-123"
                           value={row.batchNumber}
                           onChange={(e) => handleRowChange(index, "batchNumber", e.target.value)}
-                          className="w-full min-w-[120px] rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-955 shadow-theme-xs focus:border-brand-500 focus:outline-none dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                          className="w-full min-w-[120px] rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-950 shadow-theme-xs focus:border-brand-500 focus:outline-none dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                         />
                       </td>
                       <td className="px-6 py-4">
@@ -261,7 +261,7 @@ export default function PurchaseOrderReceivePage() {
                               min={todayStr}
                               onClick={(e) => e.currentTarget.showPicker?.()}
                               onChange={(e) => handleRowChange(index, "expiryDate", e.target.value)}
-                              className={`w-full rounded-lg border bg-white pl-3 pr-8 py-1.5 text-sm text-gray-955 shadow-theme-xs focus:outline-none dark:bg-gray-955 dark:text-white ${
+                              className={`w-full rounded-lg border bg-white pl-3 pr-8 py-1.5 text-sm text-gray-950 shadow-theme-xs focus:outline-none dark:bg-gray-950 dark:text-white ${
                                 row.expiryDate && row.expiryDate < todayStr
                                   ? "border-error-500 focus:border-error-500 focus:ring-4 focus:ring-error-500/10"
                                   : "border-gray-300 focus:border-brand-500"
