@@ -220,7 +220,7 @@ export default function CashierSessionPage() {
                     <select
                       value={selectedOutletId ?? ""}
                       onChange={(event) => setSelectedOutletId(event.target.value || null)}
-                      className="h-12 w-full rounded-2xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                      className="h-12 w-full rounded-2xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-white"
                     >
                       <option value="">Pilih outlet</option>
                       {activeOutlets.map((outlet) => (
@@ -252,7 +252,7 @@ export default function CashierSessionPage() {
                       step="0.01"
                       value={openingCash}
                       onChange={(event) => setOpeningCash(event.target.value)}
-                      className="h-12 w-full rounded-2xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                      className="h-12 w-full rounded-2xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-white"
                     />
                     <p className="mt-1 text-xs text-gray-400">Harus berupa angka 0 atau lebih.</p>
                   </label>
@@ -344,7 +344,7 @@ export default function CashierSessionPage() {
                           value={actualCash}
                           onChange={(event) => setActualCash(event.target.value)}
                           placeholder="Hitung koin/kertas di laci kas"
-                          className="h-12 w-full rounded-2xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                          className="h-12 w-full rounded-2xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-white"
                         />
                         <FieldErrorText message={!actualCash ? "Kas aktual wajib diisi untuk tutup sesi." : undefined} />
                       </label>
@@ -405,7 +405,7 @@ export default function CashierSessionPage() {
                         value={pettyAmount}
                         onChange={(e) => setPettyAmount(e.target.value)}
                         placeholder="Contoh: 15000"
-                        className="h-11 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                        className="h-11 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-950 dark:text-white"
                       />
                     </div>
 
@@ -416,7 +416,7 @@ export default function CashierSessionPage() {
                       <select
                         value={pettyCategory}
                         onChange={(e) => setPettyCategory(e.target.value)}
-                        className="h-11 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                        className="h-11 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-950 dark:text-white"
                       >
                         <option value="ATK">ATK</option>
                         <option value="Konsumsi">Konsumsi</option>
@@ -437,7 +437,7 @@ export default function CashierSessionPage() {
                       value={pettyDesc}
                       onChange={(e) => setPettyDesc(e.target.value)}
                       placeholder="Contoh: Beli kantong plastik ukuran jumbo"
-                      className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                      className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-950 dark:text-white"
                     />
                   </div>
 

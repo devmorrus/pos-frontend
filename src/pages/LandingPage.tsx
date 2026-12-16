@@ -10,7 +10,7 @@ const features = [
   { title: "Laporan Laba-Rugi",              desc: "Analisis laba kotor, HPP rata-rata, pengeluaran PO, dan total pendapatan secara instan.", icon: "📊", from: "#059669", to: "#0d9488" },
   { title: "Purchase Order & Hutang Dagang", desc: "Buat PO resmi, kelola tagihan supplier tempo/jatuh tempo, dan rekam pembayaran sistematis.", icon: "📋", from: "#e11d48", to: "#db2777" },
   { title: "Konsinyasi & Produk Titipan",    desc: "Catat barang titipan supplier, rekam penjualan, dan lakukan settlement berkala otomatis.", icon: "🤝", from: "#ea580c", to: "#d97706" },
-  { title: "Online Storefront & Ordering",   desc: "Setiap outlet mendapat mini website online order. Pelanggan scan QR, pesan, dan bayar online.", icon: "🌐", from: "#4f46e5", to: "#7c3aed" },
+  { title: "Analisis AI",                   desc: "Analisis penjualan, produk terlaris, keuntungan kotor, dan performa cabang dengan AI untuk mendapatkan rekomendasi operasional.", icon: "🧠", from: "#4f46e5", to: "#7c3aed" },
 ];
 
 const stats = [
@@ -107,7 +107,7 @@ export default function LandingPage() {
 
           {/* Nav */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500 dark:text-gray-400">
-            {[["#features","Fitur Utama"],["#pricing","Harga Paket"],["/shop","Storefront Demo"]].map(([h,l]) => (
+            {[["#features","Fitur Utama"],["#pricing","Harga Paket"]].map(([h,l]) => (
               <a key={h} href={h} className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">{l}</a>
             ))}
           </nav>

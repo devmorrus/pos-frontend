@@ -314,7 +314,7 @@ export default function PurchaseOrderCreatePage() {
                     value={values.dueDate}
                     onClick={(e) => e.currentTarget.showPicker?.()}
                     onChange={(event) => updateValue("dueDate", event.target.value)}
-                    className="h-11 w-full rounded-2xl border border-gray-200 bg-white pl-4 pr-10 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                    className="h-11 w-full rounded-2xl border border-gray-200 bg-white pl-4 pr-10 text-sm text-gray-900 outline-none dark:border-gray-800 dark:bg-gray-950 dark:text-white"
                   />
                   <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none text-gray-400">
                     <svg

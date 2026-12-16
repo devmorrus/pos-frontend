@@ -931,7 +931,7 @@ export default function DashboardPage() {
                 onChange={(e) =>
                   setCustomDates((c) => ({ ...c, start: e.target.value }))
                 }
-                className="h-11 rounded-2xl border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                className="h-11 rounded-2xl border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-800 dark:bg-gray-950 dark:text-white"
               />
               <span className="text-gray-400">s/d</span>
               <input
@@ -940,7 +940,7 @@ export default function DashboardPage() {
                 onChange={(e) =>
                   setCustomDates((c) => ({ ...c, end: e.target.value }))
                 }
-                className="h-11 rounded-2xl border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-800 dark:bg-gray-955 dark:text-white"
+                className="h-11 rounded-2xl border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-800 dark:bg-gray-950 dark:text-white"
               />
             </div>
           )}
